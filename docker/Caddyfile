@@ -1,0 +1,32 @@
+{
+	frankenphp
+	skip_install_trust
+}
+
+# SERVER_NAME berisi nama domain. Sertifikat HTTPS diurus otomatis; ":80" berarti HTTP biasa.
+{$SERVER_NAME::80} {
+	encode zstd br gzip
+	header {
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+		-X-Powered-By
+	}
+
+	@backend path /api/* /up
+	handle @backend {
+		root * /app/backend/public
+		php_server
+	}
+
+	# Aplikasi React. Alamat selain berkas dijawab index.html, lalu diurus React Router.
+	handle {
+		root * /app/web
+		@app not path /assets/* /ocr/*
+		header @app Cache-Control no-cache
+		header /assets/* Cache-Control "public, max-age=31536000, immutable"
+		try_files {path} /index.html
+		file_server
+	}
+}

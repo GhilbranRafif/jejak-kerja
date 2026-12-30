@@ -1,0 +1,83 @@
+x-app: &app
+  build: .
+  image: jejak-kerja
+  restart: unless-stopped
+  depends_on:
+    db:
+      condition: service_healthy
+  environment: &env
+    APP_NAME: JejakKerja
+    APP_ENV: production
+    APP_DEBUG: 'false'
+    APP_KEY: ${APP_KEY:?isi di .env.docker}
+    APP_URL: ${APP_URL:-http://localhost:8080}
+    FRONTEND_URL: ${APP_URL:-http://localhost:8080}
+    APP_LOCALE: id
+    SERVER_NAME: ${SERVER_NAME:-:80}
+    DEMO_PER_HOUR: ${DEMO_PER_HOUR:-20}
+    DB_CONNECTION: mariadb
+    DB_HOST: db
+    DB_DATABASE: app
+    DB_USERNAME: app
+    DB_PASSWORD: ${DB_PASSWORD:?isi di .env.docker}
+    SESSION_DRIVER: database
+    SESSION_ENCRYPT: 'true'
+    SESSION_LIFETIME: 43200
+    SESSION_SECURE_COOKIE: ${SESSION_SECURE_COOKIE:-false}
+    CACHE_STORE: database
+    QUEUE_CONNECTION: sync
+    LOG_CHANNEL: stderr
+    MAIL_MAILER: ${MAIL_MAILER:-log}
+    MAIL_HOST: ${MAIL_HOST:-}
+    MAIL_PORT: ${MAIL_PORT:-587}
+    MAIL_USERNAME: ${MAIL_USERNAME:-}
+    MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+    MAIL_FROM_ADDRESS: ${MAIL_FROM_ADDRESS:-halo@example.com}
+    MAIL_FROM_NAME: JejakKerja
+
+services:
+  web:
+    <<: *app
+    environment:
+      <<: *env
+      RUN_MIGRATIONS: 'true'
+    ports:
+      - ${HTTP_PORT:-8080}:80
+      - ${HTTPS_PORT:-8443}:443
+      - ${HTTPS_PORT:-8443}:443/udp
+    volumes:
+      - caddy_data:/data
+      - app_files:/app/backend/storage/app
+
+  # Menghapus akun demo yang sudah lewat 24 jam, termasuk berkasnya.
+  scheduler:
+    <<: *app
+    command: [php, artisan, schedule:work]
+    volumes:
+      - app_files:/app/backend/storage/app
+    healthcheck:
+      disable: true
+    depends_on:
+      web:
+        condition: service_healthy
+
+  db:
+    image: mariadb:11.4
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: app
+      MARIADB_USER: app
+      MARIADB_PASSWORD: ${DB_PASSWORD:?isi di .env.docker}
+      MARIADB_RANDOM_ROOT_PASSWORD: '1'
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: [CMD, healthcheck.sh, --connect, --innodb_initialized]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  app_files:
+  caddy_data:
+  db_data:

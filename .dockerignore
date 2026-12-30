@@ -1,0 +1,14 @@
+.git
+.github
+**/.env
+**/node_modules
+backend/vendor
+frontend/dist
+frontend/public/ocr
+backend/storage/logs/*
+backend/storage/framework/cache/data/*
+backend/storage/framework/sessions/*
+backend/storage/framework/views/*
+backend/bootstrap/cache/*.php
+frontend/test-results
+frontend/playwright-report
