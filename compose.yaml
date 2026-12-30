@@ -55,8 +55,11 @@ services:
     command: [php, artisan, schedule:work]
     volumes:
       - app_files:/app/backend/storage/app
+    # Tanpa ini `docker compose up --wait` menganggap layanan ini gagal.
     healthcheck:
-      disable: true
+      test: [CMD, grep, -qa, 'schedule:work', /proc/1/cmdline]
+      interval: 10s
+      start_period: 60s
     depends_on:
       web:
         condition: service_healthy
@@ -76,6 +79,7 @@ services:
       interval: 5s
       timeout: 5s
       retries: 20
+      start_period: 120s
 
 volumes:
   app_files:
