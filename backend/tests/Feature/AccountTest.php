@@ -89,6 +89,10 @@ class AccountTest extends TestCase
         $this->assertSame($unknown, $this->postJson('/api/forgot-password', ['email' => $user->email])->assertOk()->json());
 
         Notification::assertSentTo($user, ResetPassword::class, function (ResetPassword $mail) use ($user) {
+            $letter = $mail->toMail($user);
+            $this->assertSame('Ganti kata sandi', $letter->subject);
+            $this->assertStringNotContainsStringIgnoringCase('password', strip_tags((string) $letter->render()));
+
             $body = ['token' => $mail->token, 'email' => $user->email, 'password' => 'sandi-baru-1'];
             $this->postJson('/api/reset-password', $body)->assertOk();
             $this->postJson('/api/reset-password', $body)->assertUnprocessable();
