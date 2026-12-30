@@ -124,7 +124,7 @@ class AuthController extends Controller
             'name' => $user->name,
             'email' => $user->email,
             'is_demo' => $user->isDemo(),
-            'employments' => $user->employments()->with('wagePeriods')->orderByDesc('start_date')->get(),
+            'employments' => $user->employments()->with(['wagePeriods', 'openShift'])->orderByDesc('start_date')->get(),
         ];
     }
 }

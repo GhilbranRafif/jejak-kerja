@@ -41,7 +41,7 @@ class AccountTest extends TestCase
         $this->actingAs(User::factory()->create());
         $body = [
             'company_name' => 'PT Maju', 'start_date' => '2026-01-05', 'timezone' => 'Asia/Makassar', 'days_per_week' => 6,
-            'rest_day' => 7, 'shortest_day' => 6, 'default_break_minutes' => 60, 'type' => 'daily', 'base_wage' => 150_000, 'fixed_allowance' => 999,
+            'rest_day' => 7, 'shortest_day' => 6, 'default_break_minutes' => 60, 'overtime_threshold_minutes' => 0, 'type' => 'daily', 'base_wage' => 150_000, 'fixed_allowance' => 999,
         ];
 
         $this->postJson('/api/employments', $body)->assertCreated()

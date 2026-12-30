@@ -1,0 +1,49 @@
+{
+  "name": "jejak-kerja-frontend",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "ocr": "node scripts/copy-ocr.mjs",
+    "predev": "npm run ocr",
+    "dev": "vite",
+    "prebuild": "npm run ocr",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint src tests e2e",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^6.0.1",
+    "@fontsource-variable/doto": "^6.0.0",
+    "@tanstack/react-query": "^5.109.0",
+    "dexie": "^4.4.7",
+    "dexie-react-hooks": "^4.4.0",
+    "lucide-react": "^1.97.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^8.5.5",
+    "tesseract.js": "^7.0.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@tesseract.js-data/eng": "^1.0.0",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "fake-indexeddb": "^6.2.9",
+    "jsdom": "^31.3.0",
+    "oxlint": "^1.98.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~7.1.2",
+    "vite": "^8.4.5",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.2"
+  }
+}

@@ -56,6 +56,9 @@ return [
 
     'frontend_url' => env('FRONTEND_URL', 'http://localhost:5173'),
 
+    // Batas pembuatan akun contoh per alamat IP.
+    'demo_per_hour' => (int) env('DEMO_PER_HOUR', 20),
+
     /*
     |--------------------------------------------------------------------------
     | Application Timezone

@@ -8,8 +8,9 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
-#[Fillable(['company_name', 'position', 'start_date', 'end_date', 'timezone', 'days_per_week', 'rest_day', 'shortest_day', 'default_break_minutes'])]
+#[Fillable(['company_name', 'position', 'start_date', 'end_date', 'timezone', 'days_per_week', 'rest_day', 'shortest_day', 'default_break_minutes', 'overtime_threshold_minutes'])]
 class Employment extends Model
 {
     /** @return BelongsTo<User, $this> */
@@ -28,6 +29,12 @@ class Employment extends Model
     public function shifts(): HasMany
     {
         return $this->hasMany(Shift::class);
+    }
+
+    /** @return HasOne<Shift, $this> */
+    public function openShift(): HasOne
+    {
+        return $this->hasOne(Shift::class)->whereNull('end_at')->where('is_voided', false);
     }
 
     /** @return HasMany<LedgerEvent, $this> */
@@ -56,7 +63,7 @@ class Employment extends Model
 
     public function workPattern(): WorkPattern
     {
-        return new WorkPattern($this->days_per_week, $this->rest_day, $this->shortest_day ?? 6);
+        return new WorkPattern($this->days_per_week, $this->rest_day, $this->shortest_day ?? 6, $this->overtime_threshold_minutes);
     }
 
     /** Upah yang berlaku pada suatu tanggal; sebelum catatan upah pertama, dipakai upah pertama. */

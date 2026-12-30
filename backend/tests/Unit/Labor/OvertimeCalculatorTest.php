@@ -38,6 +38,16 @@ class OvertimeCalculatorTest extends TestCase
         ];
     }
 
+    public function test_kelebihan_beberapa_menit_tidak_menjadi_lembur(): void
+    {
+        $pattern = new WorkPattern(5, overtimeThreshold: 15);
+        $monday = CarbonImmutable::parse('2026-11-02');
+
+        $this->assertSame(0, $pattern->workdayOvertime($monday, 480 + 14));
+        $this->assertSame(15, $pattern->workdayOvertime($monday, 480 + 15));
+        $this->assertSame(0, $pattern->workdayOvertime($monday, 300));
+    }
+
     #[DataProvider('cases')]
     public function test_menghitung_upah_lembur(string $date, DayType $type, int $minutes, int $days, int $overtime, int $amount): void
     {

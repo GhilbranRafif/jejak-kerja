@@ -26,7 +26,7 @@ final class OvertimeCalculator
         $shortestDayHoliday = $dayType === DayType::PublicHoliday && $pattern->isShortestDay($date);
 
         $overtime = $dayType === DayType::Workday
-            ? max(0, $workedMinutes - $pattern->normalMinutes($date))
+            ? $pattern->workdayOvertime($date, $workedMinutes)
             : $workedMinutes;
 
         [$lines, $uncovered] = $this->split($overtime, $this->tiers($dayType, $pattern, $shortestDayHoliday));

@@ -30,7 +30,7 @@ class EmploymentController extends Controller
             return $employment;
         });
 
-        return response()->json($employment->load('wagePeriods'), 201);
+        return response()->json($employment->load(['wagePeriods', 'openShift']), 201);
     }
 
     public function update(Request $request, Employment $employment): JsonResponse
@@ -38,7 +38,7 @@ class EmploymentController extends Controller
         // Zona waktu sengaja tidak bisa diubah: tanggal kerja di riwayat bergantung padanya.
         $employment->update($request->validate($this->rules()));
 
-        return response()->json($employment->load('wagePeriods'));
+        return response()->json($employment->load(['wagePeriods', 'openShift']));
     }
 
     public function storeWage(Request $request, Employment $employment): JsonResponse
@@ -46,7 +46,7 @@ class EmploymentController extends Controller
         $data = $request->validate(['effective_from' => ['required', 'date_format:Y-m-d']] + $this->wageRules());
         $employment->wagePeriods()->updateOrCreate(['effective_from' => $data['effective_from']], $this->wageFrom($data));
 
-        return response()->json($employment->load('wagePeriods'), 201);
+        return response()->json($employment->load(['wagePeriods', 'openShift']), 201);
     }
 
     /** @return array<string, list<mixed>> */
@@ -61,6 +61,7 @@ class EmploymentController extends Controller
             'rest_day' => ['required', 'integer', 'between:1,7'],
             'shortest_day' => ['nullable', 'required_if:days_per_week,6', 'integer', 'between:1,7', 'different:rest_day'],
             'default_break_minutes' => ['required', 'integer', 'between:0,240'],
+            'overtime_threshold_minutes' => ['required', 'integer', 'between:0,60'],
         ];
     }
 

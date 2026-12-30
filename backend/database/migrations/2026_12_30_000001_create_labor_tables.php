@@ -25,6 +25,7 @@ return new class extends Migration
             $table->unsignedTinyInteger('rest_day');
             $table->unsignedTinyInteger('shortest_day')->nullable();
             $table->unsignedSmallInteger('default_break_minutes');
+            $table->unsignedSmallInteger('overtime_threshold_minutes');
             $table->timestamps();
         });
 

@@ -9,11 +9,16 @@ use Carbon\CarbonImmutable;
  */
 final readonly class WorkPattern
 {
-    /** @param int $shortestDay Hari ISO (1 = Senin, 7 = Minggu); hanya berlaku untuk pola 6 hari. */
+    /**
+     * @param  int  $shortestDay  Hari ISO (1 = Senin, 7 = Minggu); hanya berlaku untuk pola 6 hari.
+     * @param  int  $overtimeThreshold  Kelebihan menit di hari kerja yang lebih pendek dari ini tidak dianggap lembur,
+     *                                  supaya absen beberapa menit lebih awal tidak menjadi tagihan.
+     */
     public function __construct(
         public int $daysPerWeek,
         public int $restDay = 7,
         public int $shortestDay = 6,
+        public int $overtimeThreshold = 0,
     ) {
         if (! in_array($daysPerWeek, [5, 6], true)) {
             throw new \InvalidArgumentException('Pola kerja harus 5 atau 6 hari.');
@@ -35,6 +40,13 @@ final readonly class WorkPattern
     public function isShortestDay(CarbonImmutable $date): bool
     {
         return $this->daysPerWeek === 6 && $date->dayOfWeekIso === $this->shortestDay;
+    }
+
+    public function workdayOvertime(CarbonImmutable $date, int $workedMinutes): int
+    {
+        $excess = max(0, $workedMinutes - $this->normalMinutes($date));
+
+        return $excess < $this->overtimeThreshold ? 0 : $excess;
     }
 
     public function normalMinutes(CarbonImmutable $date): int

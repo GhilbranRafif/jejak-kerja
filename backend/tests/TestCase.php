@@ -19,6 +19,7 @@ abstract class TestCase extends BaseTestCase
             'days_per_week' => 5,
             'rest_day' => 7,
             'default_break_minutes' => 60,
+            'overtime_threshold_minutes' => 0,
         ]);
         $employment->wagePeriods()->create(['effective_from' => '2025-01-01', 'type' => 'monthly', 'base_wage' => $wage]);
 

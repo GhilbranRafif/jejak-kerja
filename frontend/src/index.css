@@ -1,0 +1,179 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource-variable/doto/wght.css';
+
+@theme {
+  --font-sans: 'Archivo Variable', system-ui, sans-serif;
+  --font-stamp: 'Doto Variable', 'Archivo Variable', monospace;
+
+  --color-ink: #1b2130;
+  --color-soft: #55606f;
+  --color-page: #eef1ee;
+  --color-card: #d9e6d8;
+  --color-rule: #9fb8a1;
+  --color-violet: #3b2e8c;
+  --color-violet-deep: #2b2169;
+  --color-red: #b3162f;
+  --color-line: #8d98a3;
+}
+
+@layer base {
+  html {
+    color: var(--color-ink);
+    background: var(--color-page);
+    accent-color: var(--color-violet);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    min-height: 100dvh;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.5;
+  }
+  h1,
+  h2,
+  h3 {
+    font-stretch: 112%;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-violet);
+    outline-offset: 2px;
+  }
+  .on-violet :focus-visible {
+    outline-color: white;
+  }
+  dialog:modal {
+    overscroll-behavior: contain;
+  }
+  dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background: rgb(27 33 48 / 0.55);
+  }
+}
+
+@layer components {
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0.625rem 1.125rem;
+    border-radius: 6px;
+    font-weight: 650;
+    cursor: pointer;
+  }
+  .button:disabled {
+    opacity: 0.6;
+    cursor: progress;
+  }
+  .button-primary {
+    background: var(--color-violet);
+    color: white;
+  }
+  .button-primary:hover {
+    background: var(--color-violet-deep);
+  }
+  .button-plain {
+    border: 1.5px solid var(--color-line);
+    background: white;
+  }
+  .button-plain:hover {
+    border-color: var(--color-violet);
+  }
+  .button-danger {
+    background: var(--color-red);
+    color: white;
+  }
+  .link {
+    color: var(--color-violet);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+  .control {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.625rem 0.75rem;
+    border: 1.5px solid var(--color-line);
+    border-radius: 6px;
+    background: white;
+    font-size: max(1rem, 1em);
+  }
+  .control[aria-invalid='true'] {
+    border-color: var(--color-red);
+  }
+  .panel {
+    background: white;
+    border-radius: 8px;
+    padding: 1.25rem;
+  }
+  .stamp {
+    font-family: var(--font-stamp);
+    font-weight: 900;
+    color: var(--color-violet);
+    letter-spacing: 0.01em;
+  }
+
+  /* Kartu absen: satu-satunya elemen yang tampil mencolok. */
+  .timecard {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--color-card);
+  }
+  .timecard th,
+  .timecard td {
+    border: 1px solid var(--color-rule);
+    padding: 0.25rem 0.5rem;
+    height: 2.5rem;
+  }
+  .timecard tbody th {
+    white-space: nowrap;
+  }
+  .timecard thead th {
+    border-top: 0;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-align: left;
+    white-space: nowrap;
+  }
+  .timecard tr.week-start > * {
+    border-top: 2px solid #5e7a61;
+  }
+  .timecard tbody tr:hover {
+    background: rgb(255 255 255 / 0.45);
+  }
+  .timecard .stamp {
+    font-size: 1.375rem;
+    line-height: 1.2;
+  }
+}
+
+@keyframes stamp-down {
+  0% {
+    opacity: 0;
+    transform: scale(1.7) rotate(-3deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(0.95) rotate(-1deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+.just-stamped {
+  display: inline-block;
+  animation: stamp-down 260ms 500ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .just-stamped {
+    animation: none;
+  }
+}

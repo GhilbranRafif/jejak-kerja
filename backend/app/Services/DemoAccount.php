@@ -43,6 +43,7 @@ final readonly class DemoAccount
                 'rest_day' => 7,
                 'shortest_day' => null,
                 'default_break_minutes' => 60,
+                'overtime_threshold_minutes' => 15,
             ]);
             $employment->wagePeriods()->create([
                 'effective_from' => $employment->start_date,
@@ -62,17 +63,18 @@ final readonly class DemoAccount
     private function fillShifts(Employment $employment, CarbonImmutable $today): void
     {
         $workdays = 0;
+        $holidays = DB::table('public_holidays')->pluck('name', 'date');
         for ($day = $today->subWeeks(8)->startOfWeek(); $day->lessThan($today); $day = $day->addDay()) {
             $isWorkday = $day->isWeekday();
             if (! $isWorkday && $day->weekOfYear % 3 !== 0) {
                 continue;
             }
-            if ($day->isSunday()) {
+            if ($day->isSunday() || $holidays->has($day->toDateString())) {
                 continue;
             }
 
             $overtime = $isWorkday ? self::OVERTIME_PATTERN[$workdays++ % count(self::OVERTIME_PATTERN)] : 0;
-            $start = $day->setTime(8, 0);
+            $start = $day->setTime(7, 50 + $day->day % 10);
             $end = $isWorkday ? $start->addMinutes(9 * 60 + $overtime) : $start->addHours(6);
 
             // Satu hari dicatat susulan supaya pengunjung melihat bagaimana riwayat menandainya.

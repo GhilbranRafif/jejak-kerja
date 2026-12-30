@@ -20,7 +20,7 @@
     .data th { text-align: left; background: #e3ebe2; font-weight: bold; }
     .data th, .data td { border-bottom: 1px solid #c4cfc4; padding: 4px 5px; vertical-align: top; }
     .data tr { page-break-inside: avoid; }
-    .num { text-align: right; white-space: nowrap; }
+    th.num, .num { text-align: right; white-space: nowrap; }
     .red { color: #b3162c; font-weight: bold; }
     .muted { color: #5a6472; }
     .total { font-size: 15px; color: #b3162c; font-weight: bold; }
@@ -90,7 +90,7 @@
 @endforelse
 
 <h2>Cara membaca laporan ini</h2>
-<p>Jam kerja dimasukkan sendiri oleh pekerja. Setiap perubahan tersimpan sebagai riwayat, dan riwayat {{ $integrity['events'] }} peristiwa diperiksa utuh saat laporan dibuat pada {{ $issuedAt->format('d/m/Y H.i') }}. Laporan ini bukti pendukung dan bukan keputusan hukum. Cocokkan dengan perintah lembur, daftar hadir, dan perjanjian kerja.</p>
+<p>Jam kerja dimasukkan sendiri oleh pekerja.@if ($employment->overtime_threshold_minutes > 0) Kelebihan di bawah {{ $employment->overtime_threshold_minutes }} menit pada hari kerja tidak dihitung sebagai lembur.@endif Setiap perubahan tersimpan sebagai riwayat, dan riwayat {{ $integrity['events'] }} peristiwa diperiksa utuh saat laporan dibuat pada {{ $issuedAt->format('d/m/Y H.i') }}. Laporan ini bukti pendukung dan bukan keputusan hukum. Cocokkan dengan perintah lembur, daftar hadir, dan perjanjian kerja.</p>
 <p class="hash">Sidik riwayat terakhir: {{ $integrity['head'] }}</p>
 </body>
 </html>
