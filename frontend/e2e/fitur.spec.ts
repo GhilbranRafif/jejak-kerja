@@ -83,7 +83,7 @@ test('foto slip dibaca di perangkat dan dibandingkan', async ({ page }) => {
 test('THR, keutuhan catatan, dan hapus akun', async ({ page }) => {
   await openDemo(page)
   await page.goto('/thr')
-  await expect(page.getByText('Masa kerja')).toBeVisible()
+  await expect(page.getByText('Masa kerja', { exact: true })).toBeVisible()
   await expect(page.getByText('Rp5.000.000').first()).toBeVisible()
 
   await page.goto('/pengaturan')
